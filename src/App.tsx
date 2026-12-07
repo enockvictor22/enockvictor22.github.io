@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowDown,
   ArrowRight,
@@ -26,15 +26,40 @@ const navItems = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('main section[id]')
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id)
+        }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: [0, 0.15, 0.3, 0.5, 0.75],
+      }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Enock Victor home" onClick={closeMenu}>
           <span className="brand-mark">EV.</span>
-          <span className="brand-name">ENOCK VICTOR</span>
+          <span className="brand-name">Enock Victor</span>
         </a>
 
         <button
@@ -47,11 +72,23 @@ function App() {
         </button>
 
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          {navItems.map(([label, href]) => (
-            <a key={label} href={href} onClick={closeMenu}>{label}</a>
-          ))}
+          {navItems.map(([label, href]) => {
+            const sectionId = href.slice(1)
+
+            return (
+              <a
+                key={label}
+                href={href}
+                onClick={closeMenu}
+                className={activeSection === sectionId ? 'is-active' : ''}
+                aria-current={activeSection === sectionId ? 'location' : undefined}
+              >
+                {label}
+              </a>
+            )
+          })}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>
-            Let's connect <ArrowUpRight size={15} />
+            Let's Connect <ArrowUpRight size={15} />
           </a>
         </nav>
       </header>
@@ -59,32 +96,102 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> SOFTWARE ENGINEERING · {profile.location.toUpperCase()}</div>
-            <h1>Building technology<br /><span>that solves</span><br />real problems.</h1>
-            <p className="hero-intro">
-              I'm <strong>{profile.name}</strong>, a {profile.headline.toLowerCase()} {profile.descriptor.toLowerCase()} I’m interested in practical software, useful systems and thoughtful digital experiences.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-              <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={16} /></a>
+            <div className="eyebrow">
+              <span className="eyebrow-dot" />
+              SOFTWARE ENGINEERING
+              <span className="eyebrow-divider">/</span>
+              BUILDING WITH PURPOSE
             </div>
-            <div className="hero-footnote"><span className="scroll-line" /> A little about how I think, build and grow.</div>
+
+            <h1>
+              Engineering useful solutions for <span>real-world problems.</span>
+            </h1>
+
+            <p className="hero-intro">
+              I'm <strong>Enock Victor</strong>, a software engineer developing
+              towards AI-native full-stack engineering. I build practical
+              software, explore useful systems and learn by turning problems
+              into working products.
+            </p>
+
+            <div className="hero-actions">
+              <a className="button button-dark" href="#projects">
+                Explore Projects <ArrowUpRight size={17} />
+              </a>
+
+              <a
+                className="hero-secondary"
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github size={17} />
+                GitHub Profile
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+
+            <div className="hero-footnote">
+              <span className="scroll-line" />
+              Learning through implementation. Building with intention.
+            </div>
           </div>
 
-          <div className="hero-art" aria-label="Abstract visual representing software systems">
-            <div className="art-topline"><span>THINK</span><span>BUILD</span><span>REFINE</span></div>
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-core">
-              <span className="core-small">ENOCK</span>
-              <span className="core-monogram">EV<span>.</span></span>
-              <span className="core-caption">BUILDER IN PROGRESS</span>
+          <div
+            className="engineering-panel"
+            role="img"
+            aria-label="Engineering identity illustration showing Enock Victor at the centre of connected code, systems and product thinking concepts"
+          >
+            <div className="engineering-panel-top">
+              <span>ENGINEERING / 001</span>
+              <span className="panel-status">
+                <i />
+                IN DEVELOPMENT
+              </span>
             </div>
-            <div className="art-node node-one"><Code2 size={17} /><span>CODE</span></div>
-            <div className="art-node node-two"><Globe2 size={17} /><span>SYSTEMS</span></div>
-            <div className="art-node node-three"><ArrowDown size={17} /><span>LEARN</span></div>
-            <div className="art-coordinate">06° 08' N<br />08° 08' E</div>
-            <div className="art-index">FIG. 001 / CONTINUOUS DEVELOPMENT</div>
+
+            <div className="engineering-grid">
+              <div className="engineering-line line-horizontal" />
+              <div className="engineering-line line-vertical" />
+
+              <div className="engineering-orbit orbit-outer" />
+              <div className="engineering-orbit orbit-inner" />
+
+              <div className="engineering-node engineering-node-code">
+                <Code2 size={19} />
+                <span>CODE</span>
+                <small>Implementation</small>
+              </div>
+
+              <div className="engineering-node engineering-node-systems">
+                <Globe2 size={19} />
+                <span>SYSTEMS</span>
+                <small>Architecture</small>
+              </div>
+
+              <div className="engineering-node engineering-node-product">
+                <ArrowDown size={19} />
+                <span>PRODUCT</span>
+                <small>Problem solving</small>
+              </div>
+
+              <div className="engineering-core">
+                <span className="engineering-core-label">ENOCK VICTOR</span>
+                <strong>EV<span>.</span></strong>
+                <span className="engineering-core-caption">
+                  SOFTWARE ENGINEERING
+                </span>
+              </div>
+
+              <span className="engineering-coordinate coordinate-one">01 / BUILD</span>
+              <span className="engineering-coordinate coordinate-two">02 / LEARN</span>
+              <span className="engineering-coordinate coordinate-three">03 / REFINE</span>
+            </div>
+
+            <div className="engineering-panel-bottom">
+              <span>THINK IN SYSTEMS</span>
+              <span>BUILD USEFUL THINGS</span>
+            </div>
           </div>
         </section>
 
@@ -223,7 +330,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#home"><span className="brand-mark">EV.</span><span className="brand-name">ENOCK VICTOR</span></a>
+        <a className="brand" href="#home"><span className="brand-mark">EV.</span><span className="brand-name">Enock Victor</span></a>
         <span>Designed with intention. Built in progress.</span>
         <a href="#home" className="back-top">Back to top ↑</a>
         <span className="copyright">© {new Date().getFullYear()} Enock Victor</span>
