@@ -384,19 +384,45 @@ function App() {
             <h2>Have a problem<br />worth <span>solving?</span></h2>
             <p>I’m open to conversations with fellow builders, technology professionals and teams working on meaningful problems.</p>
             <div className="contact-actions">
-              {profile.email ? <a className="button button-light" href={`mailto:${profile.email}`}>Send an email <Mail size={17} /></a> : <span className="contact-note">Professional email address to be added</span>}
-              <a className="contact-social" href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub <MoveUpRight size={15} /></a>
-              {profile.linkedin && <a className="contact-social" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <MoveUpRight size={15} /></a>}
+              {profile.email && (
+                <a className="button button-light" href={`mailto:${profile.email}`}>
+                  Send an email <Mail size={17} />
+                </a>
+              )}
+              {profile.github && (
+                <a className="contact-social" href={profile.github} target="_blank" rel="noopener noreferrer">
+                  <Github size={18} /> GitHub <MoveUpRight size={15} />
+                </a>
+              )}
+              {profile.linkedin && (
+                <a className="contact-social" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Linkedin size={18} /> LinkedIn <MoveUpRight size={15} />
+                </a>
+              )}
             </div>
           </div>
-          <div className="contact-decoration">EV<span>.</span></div>
+          <div className="contact-decoration" aria-hidden="true">EV<span>.</span></div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#home"><span className="brand-mark">EV.</span><span className="brand-name">Enock Victor</span></a>
-        <span>Designed with intention. Built in progress.</span>
-        <a href="#home" className="back-top">Back to top ↑</a>
+        <a className="brand" href="#home" aria-label="Enock Victor, back to home">
+          <span className="brand-mark">EV.</span>
+          <span className="brand-name">Enock Victor</span>
+        </a>
+
+        <span className="footer-tagline">Designed with intention. Built in progress.</span>
+
+        <nav className="footer-links" aria-label="Professional links">
+          {profile.github && (
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          )}
+          {profile.linkedin && (
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          )}
+          <a href="#home" className="back-top">Back to top ↑</a>
+        </nav>
+
         <span className="copyright">© {new Date().getFullYear()} Enock Victor</span>
       </footer>
     </div>

@@ -2219,3 +2219,178 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* =========================================================
+   TASK 05: CONTACT, FOOTER AND FINAL RESPONSIVE POLISH
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 4px;
+}
+
+.contact-section {
+  padding-inline: max(24px, calc((100% - 1160px) / 2));
+  padding-block: clamp(72px, 9vw, 112px);
+}
+
+.contact-section h2 {
+  font-size: clamp(42px, 6.5vw, 76px);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+}
+
+.contact-section p {
+  font-size: clamp(13px, 1.2vw, 15px);
+}
+
+.contact-actions {
+  gap: 18px 24px;
+}
+
+.site-footer {
+  width: min(100% - 80px, 1160px);
+  margin-inline: auto;
+  min-height: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding-block: 22px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-sky);
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 4px;
+}
+
+.copyright {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .contact-section {
+    padding-inline: 24px;
+  }
+
+  .site-footer {
+    width: min(100% - 48px, 700px);
+  }
+
+  .footer-tagline {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .contact-section {
+    padding: 68px 20px;
+  }
+
+  .contact-section h2 {
+    font-size: clamp(40px, 10vw, 55px);
+    letter-spacing: -2px;
+  }
+
+  .contact-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .contact-decoration {
+    font-size: clamp(150px, 42vw, 220px);
+    letter-spacing: -18px;
+    right: 4px;
+    bottom: -45px;
+  }
+
+  .site-footer {
+    width: calc(100% - 40px);
+    justify-content: space-between;
+    gap: 18px 12px;
+    padding-block: 24px;
+  }
+
+  .site-footer .brand {
+    flex: 1 1 100%;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+
+  .copyright {
+    text-align: right;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-section {
+    padding-inline: 16px;
+  }
+
+  .site-footer {
+    width: calc(100% - 32px);
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
