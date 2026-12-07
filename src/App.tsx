@@ -273,48 +273,112 @@ function App() {
         </section>
 
         <section className="section capabilities-section" id="capabilities">
-          <div className="section-heading">
-            <div>
-              <div className="section-label"><span>03</span> / CAPABILITIES</div>
-              <h2>Foundations first.<br /><span>Progress with purpose.</span></h2>
-            </div>
-            <p className="heading-aside">A transparent snapshot of my current technical direction. This section should evolve with demonstrated ability.</p>
-          </div>
-          <div className="skills-grid">
-            {skillGroups.map((group, index) => (
-              <article className="skill-card" key={group.title}>
-                <div className="skill-card-top"><span>0{index + 1}</span><Code2 size={19} /></div>
-                <h3>{group.title}</h3>
-                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                <p>{group.note}</p>
-              </article>
+  <div className="section-heading">
+    <div>
+      <div className="section-label"><span>03</span> / TECHNICAL CAPABILITIES</div>
+      <h2>Building the<br /><span>engineering foundations.</span></h2>
+    </div>
+    <p className="heading-aside">
+      An honest view of the technologies I use, the skills I am developing
+      and the engineering problems I want to explore.
+    </p>
+  </div>
+
+  <div className="capability-grid">
+    {skillGroups.map((group) => (
+      <article className="capability-card" key={group.title}>
+        <div className="capability-card-top">
+          <span>{group.number}</span>
+          <Code2 size={19} />
+        </div>
+
+        <h3>{group.title}</h3>
+
+        {group.items.length > 0 ? (
+          <ul className="capability-items">
+            {group.items.map((item) => (
+              <li key={item.name}>
+                <span>{item.name}</span>
+                <small>{item.status}</small>
+              </li>
             ))}
+          </ul>
+        ) : (
+          <div className="capability-empty">
+            <span>Area under development</span>
           </div>
-        </section>
+        )}
 
-        <section className="section background-section" id="background">
-          <div className="section-label"><span>04</span> / BACKGROUND</div>
-          <div className="background-grid">
-            <div>
-              <h2>Learning, working<br /><span>and becoming.</span></h2>
-              <p className="background-intro">The experiences behind my interest in building useful technology.</p>
-            </div>
-            <div className="timeline">
-              <article className="timeline-item">
-                <div className="timeline-icon"><GraduationCap size={19} /></div>
-                <div><span className="timeline-period">EDUCATION</span><h3>{education.qualification}</h3><h4>{education.institution}</h4><p>{education.note}</p></div>
-              </article>
-              {experience.map((item) => (
-                <article className="timeline-item" key={item.title}>
-                  <div className="timeline-icon"><BriefcaseBusiness size={18} /></div>
-                  <div><span className="timeline-period">{item.period.toUpperCase()}</span><h3>{item.title}</h3><h4>{item.organization}</h4><p>{item.description}</p></div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <p className="capability-note">{group.note}</p>
+      </article>
+    ))}
+  </div>
 
-        <section className="contact-section" id="contact">
+  <div className="capability-footnote">
+    <span className="capability-footnote-dot" />
+    Skills are presented according to current use and learning status, not
+    self-assigned proficiency scores.
+  </div>
+</section>
+
+<section className="section background-section" id="background">
+  <div className="section-label"><span>04</span> / PROFESSIONAL BACKGROUND</div>
+
+  <div className="background-grid">
+    <div className="background-heading">
+      <h2>Learning, working<br /><span>and becoming.</span></h2>
+      <p className="background-intro">
+        My academic foundation and professional experience form part of
+        the perspective I bring to technology and problem-solving.
+      </p>
+    </div>
+
+    <div className="background-records">
+      <article className="background-entry education-entry">
+        <div className="background-entry-icon">
+          <GraduationCap size={20} />
+        </div>
+
+        <div className="background-entry-content">
+          <span className="background-entry-label">EDUCATION</span>
+          <h3>{education.qualification}</h3>
+          <h4>{education.institution}</h4>
+          <p>{education.note}</p>
+        </div>
+
+        <span className="background-entry-index">01</span>
+      </article>
+
+      <div className="experience-heading">
+        <span>PROFESSIONAL EXPERIENCE</span>
+        <div />
+      </div>
+
+      <div className="experience-timeline">
+        {experience.map((item, index) => (
+          <article className="experience-entry" key={item.title}>
+            <div className="experience-marker">
+              <BriefcaseBusiness size={18} />
+            </div>
+
+            <div className="experience-entry-content">
+              <span className="background-entry-label">{item.period}</span>
+              <h3>{item.title}</h3>
+              <h4>{item.organization}</h4>
+              <p>{item.description}</p>
+            </div>
+
+            <span className="background-entry-index">
+              {String(index + 2).padStart(2, '0')}
+            </span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="contact-section" id="contact">
           <div className="contact-inner">
             <div className="section-label"><span>05</span> / CONTACT</div>
             <h2>Have a problem<br />worth <span>solving?</span></h2>

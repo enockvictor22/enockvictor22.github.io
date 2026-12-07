@@ -10,6 +10,8 @@ export type Project = {
   contribution: string
   repository: string
   demo: string
+  screenshot?: string
+  demoLabel?: string
 }
 
 export const profile = {
@@ -63,24 +65,56 @@ export const projects: Project[] = [
 
 export const skillGroups = [
   {
-    title: 'Programming',
-    items: ['Python · developing'],
-    note: 'Confirm additional languages and current proficiency before publishing.',
+    title: 'Programming Languages',
+    number: '01',
+    items: [
+      { name: 'Python', status: 'Currently learning' },
+      { name: 'TypeScript', status: 'Used in this portfolio' },
+    ],
+    note: 'Building programming foundations through structured learning and practical development.',
   },
   {
-    title: 'Development',
-    items: ['HTML & CSS · to confirm', 'JavaScript · to confirm', 'React · portfolio build'],
-    note: 'Distinguish technologies used in this portfolio from broader professional proficiency.',
+    title: 'Frontend Development',
+    number: '02',
+    items: [
+      { name: 'React', status: 'Used in this portfolio' },
+      { name: 'CSS', status: 'Used in this portfolio' },
+      { name: 'HTML', status: 'Project foundation' },
+    ],
+    note: 'Developing responsive interfaces and component-based user experiences.',
   },
   {
-    title: 'Tools & Practices',
-    items: ['Git & GitHub · to confirm', 'VS Code', 'Software project development'],
-    note: 'Update these labels based on practical evidence.',
+    title: 'Backend Development',
+    number: '03',
+    items: [],
+    note: 'Backend technologies and implementation experience are not yet documented in this portfolio.',
   },
   {
-    title: 'Areas of Interest',
-    items: ['AI-native applications', 'Workflow automation', 'Software systems design'],
-    note: 'These are development interests, not claims of specialist expertise.',
+    title: 'Databases & Data Management',
+    number: '04',
+    items: [],
+    note: 'Database technologies and practical data-management experience are yet to be verified.',
+  },
+  {
+    title: 'Developer Tools',
+    number: '05',
+    items: [
+      { name: 'Visual Studio Code', status: 'In use' },
+      { name: 'Git & GitHub', status: 'In use' },
+      { name: 'Node.js & npm', status: 'In use' },
+      { name: 'Vite', status: 'In use' },
+    ],
+    note: 'Tools used in the development, version control and build process of this portfolio.',
+  },
+  {
+    title: 'Engineering Interests',
+    number: '06',
+    items: [
+      { name: 'AI-native applications', status: 'Exploring' },
+      { name: 'Workflow automation', status: 'Exploring' },
+      { name: 'Secure and resilient systems', status: 'Exploring' },
+    ],
+    note: 'Areas of interest guiding my continued learning and long-term engineering direction.',
   },
 ]
 
@@ -90,12 +124,12 @@ export const experience = [
     title: 'Executive Assistance & Due Diligence Support',
     organization: 'Homeland Group',
     description:
-      'Supported executive and due diligence activities. Add dates, responsibilities and measurable contributions after verification.',
+      'Provided executive assistance and supported due diligence activities within the organisation.',
   },
 ]
 
 export const education = {
   qualification: 'Software Engineering',
   institution: 'Enugu Open University',
-  note: 'Add the correct campus, dates and award details before publication.',
+  note: 'Academic background in software engineering.',
 }
